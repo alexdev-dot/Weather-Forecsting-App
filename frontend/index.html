@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <i class="fas fa-cloud-sun"></i>
+                    Weather Forecast
+                </h1>
+                <div class="header-controls">
+                    <div class="search-container">
+                        <input 
+                            type="text" 
+                            id="cityInput" 
+                            placeholder="Enter city name..." 
+                            class="search-input"
+                        >
+                        <button id="searchBtn" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button id="locationBtn" class="location-btn" title="Use my location">
+                            <i class="fas fa-location-crosshairs"></i>
+                        </button>
+                    </div>
+                    <div class="control-buttons">
+                        <button id="unitToggle" class="unit-toggle" title="Toggle temperature unit">
+                            <span class="unit-text">°C</span>
+                        </button>
+                        <button id="themeToggle" class="theme-toggle" title="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button id="favoritesBtn" class="favorites-btn" title="Manage favorite cities">
+                            <i class="fas fa-star"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState" class="error-state hidden">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p id="errorMessage">Something went wrong. Please try again.</p>
+            </div>
+
+            <!-- Current Weather -->
+            <section id="currentWeather" class="current-weather hidden">
+                <div class="weather-header">
+                    <div class="location-info">
+                        <h2 id="cityName" class="city-name">--</h2>
+                        <p id="countryName" class="country-name">--</p>
+                    </div>
+                    <div class="weather-icon-container">
+                        <img id="weatherIcon" src="" alt="Weather icon" class="weather-icon">
+                    </div>
+                </div>
+
+                <div class="temperature-section">
+                    <div class="main-temp">
+                        <span id="temperature">--</span>°C
+                    </div>
+                    <div class="feels-like">
+                        Feels like <span id="feelsLike">--</span>°C
+                    </div>
+                    <div id="description" class="weather-description">--</div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fas fa-tint"></i>
+                        <span class="detail-label">Humidity</span>
+                        <span id="humidity" class="detail-value">--%</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-wind"></i>
+                        <span class="detail-label">Wind Speed</span>
+                        <span id="windSpeed" class="detail-value">-- m/s</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-gauge"></i>
+                        <span class="detail-label">Pressure</span>
+                        <span id="pressure" class="detail-value">-- hPa</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-eye"></i>
+                        <span class="detail-label">Visibility</span>
+                        <span id="visibility" class="detail-value">-- km</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-sun"></i>
+                        <span class="detail-label">UV Index</span>
+                        <span id="uvIndex" class="detail-value">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-sunrise"></i>
+                        <span class="detail-label">Sunrise</span>
+                        <span id="sunrise" class="detail-value">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-sunset"></i>
+                        <span class="detail-label">Sunset</span>
+                        <span id="sunset" class="detail-value">--</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5-Day Forecast -->
+            <section id="forecastSection" class="forecast-section hidden">
+                <h3 class="section-title">5-Day Forecast</h3>
+                <div id="forecastContainer" class="forecast-container">
+                    <!-- Forecast cards will be inserted here -->
+                </div>
+            </section>
+
+            <!-- Weather Recommendations -->
+            <section id="recommendationsSection" class="recommendations-section hidden">
+                <h3 class="section-title">Weather Recommendations</h3>
+                <div id="recommendationsContainer" class="recommendations-container">
+                    <!-- Recommendations will be inserted here -->
+                </div>
+            </section>
+
+            <!-- Temperature Chart -->
+            <section id="chartSection" class="chart-section hidden">
+                <h3 class="section-title">Temperature Trends</h3>
+                <canvas id="temperatureChart" width="400" height="200"></canvas>
+            </section>
+        </main>
+
+        <!-- Favorites Modal -->
+        <div id="favoritesModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Favorite Cities</h3>
+                    <button id="closeFavorites" class="close-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="favoritesList" class="favorites-list">
+                        <!-- Favorite cities will be listed here -->
+                    </div>
+                    <div class="add-favorite">
+                        <input type="text" id="newFavoriteCity" placeholder="Add new favorite city...">
+                        <button id="addFavoriteBtn">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weather Alert -->
+        <div id="weatherAlert" class="weather-alert hidden">
+            <div class="alert-content">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="alertMessage">Weather alert message</span>
+                <button id="closeAlert" class="alert-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Powered by OpenWeatherMap API</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
